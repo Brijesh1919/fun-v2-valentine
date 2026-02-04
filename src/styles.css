@@ -1,0 +1,175 @@
+/* Mobile-first Valentine styles and animations */
+:root{
+  --bg1: #ffd1dc; /* pink */
+  --bg2: #ffd8b5; /* peach */
+  --bg3: #e9d7ff; /* lavender */
+  --accent: #ff6b9a;
+  --soft: rgba(255,255,255,0.7);
+}
+html,body,#root{height:100%;}
+body{
+  margin:0;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  -webkit-font-smoothing:antialiased;
+  background: linear-gradient(160deg,var(--bg1),var(--bg2),var(--bg3));
+  color:#3b2a2a;
+}
+.screen{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  padding:22px 16px 40px;
+  box-sizing:border-box;
+}
+.top-text{
+  margin-top:18px;
+  font-weight:600;
+  text-align:center;
+}
+.play-area{
+  position:relative;
+  width:100%;
+  flex:1 0 auto;
+}
+.heart{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  touch-action:manipulation;
+  transition: left 500ms ease, top 500ms ease;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.08));
+}
+.heart svg{width:64px;height:64px;transition:transform 160ms ease}
+.heart svg path{transition:transform 160ms ease}
+.heart.pop svg{animation:heartPop 520ms cubic-bezier(.2,.8,.2,1) forwards;filter:drop-shadow(0 10px 20px rgba(255,100,140,0.18))}
+
+@keyframes heartPop{0%{transform:scale(1)}40%{transform:scale(1.28)}100%{transform:scale(1)}}
+.heart.wiggle{animation:wig 700ms ease}
+@keyframes wig{0%{transform:translate(-50%,-50%) rotate(0)}25%{transform:translate(-50%,-50%) rotate(-12deg)}50%{transform:translate(-50%,-50%) rotate(8deg)}75%{transform:translate(-50%,-50%) rotate(-6deg)}100%{transform:translate(-50%,-50%) rotate(0)}}
+.heart.explode{animation:explode 800ms ease forwards}
+@keyframes explode{0%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.4);opacity:1}100%{transform:translate(-50%,-50%) scale(0);opacity:0}}
+
+/* small glow ring when catching */
+.catch-glow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(0.7);width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 40% 35%, rgba(255,140,175,0.95), rgba(255,140,175,0.25) 40%, transparent 55%);pointer-events:none;opacity:0;z-index:2;animation:glowPop 520ms cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes glowPop{0%{opacity:0;transform:translate(-50%,-50%) scale(0.6)}40%{opacity:0.85;transform:translate(-50%,-56%) scale(1.05)}100%{opacity:0;transform:translate(-50%,-86%) scale(1.2)}}
+.hud{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;text-align:center}
+.catches{font-weight:600}
+
+/* Tap-based ephemeral miss message (appears at touch point) */
+.tap-msg{
+  position:absolute;
+  transform:translate(-50%,0) scale(0.95);
+  opacity:0;
+  background:rgba(255,255,255,0.95);
+  padding:8px 12px;
+  border-radius:12px;
+  font-weight:700;
+  z-index:40;
+  pointer-events:none;
+  box-shadow:0 10px 28px rgba(0,0,0,0.08);
+  animation:tapFloat 800ms ease-in-out forwards;
+  white-space:nowrap;
+}
+@keyframes tapFloat{
+  0%{opacity:0;transform:translate(-50%,10px) scale(0.95)}
+  40%{opacity:1;transform:translate(-50%,-4px) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-10px) scale(1)}
+}
+
+/* flying number that moves to HUD */
+.flying-num{
+  position:fixed;
+  left:0;top:0;
+  transform:none;
+  transition:transform 700ms cubic-bezier(.2,.9,.2,1), opacity 700ms ease;
+  background:linear-gradient(90deg,#fff0,#fff0);
+  pointer-events:none;
+  z-index:60;
+  font-weight:900;
+  color:#ff4f85;
+  text-shadow:0 6px 18px rgba(255,120,150,0.12);
+  font-size:16px;
+}
+.flying-num.fly{opacity:1}
+
+/* Meter screen */
+.meter-screen{align-items:center;justify-content:center}
+.meter-top{font-weight:700;margin-bottom:18px}
+.meter-box{width:92%;max-width:420px}
+.meter-bar{height:22px;background:rgba(255,255,255,0.6);border-radius:999px;overflow:hidden;position:relative}
+.meter-fill{height:100%;background:linear-gradient(90deg,#ff9bb3,#ffd27a);transition:width 900ms cubic-bezier(.2,.9,.2,1)}
+.meter-fill.overflow{box-shadow:0 8px 30px rgba(255,200,220,0.6);}
+.meter-percent{margin-top:10px;font-weight:700}
+.meter-msg{margin-top:8px;color:#6b4950}
+
+/* Final screen */
+.final-screen{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px 16px}
+.final-content{z-index:2;text-align:center;max-width:720px;padding:20px}
+.final-line{opacity:0;transform:translateY(8px);transition:opacity 700ms ease, transform 700ms ease;color:#4a2b2b}
+.final-line.show{opacity:1;transform:none}
+.final-line.big{font-size:1.25rem;margin-top:12px;font-weight:700}
+.final-buttons{margin-top:26px;display:flex;gap:14px;justify-content:center}
+.yes{background:linear-gradient(90deg,#ff7aa3,#ffb285);border:none;padding:12px 22px;border-radius:999px;font-weight:800;box-shadow:0 8px 20px rgba(255,120,150,0.15);animation:pulse 1800ms infinite}
+.yes.clicked{transform:scale(1.06);box-shadow:0 18px 40px rgba(255,100,140,0.32)}
+
+/* warm background glow when YES clicked */
+.final-screen.warm-glow{background:linear-gradient(160deg,#ffdce6,#ffe6c8,#f3ddff);transition:box-shadow 500ms ease;box-shadow:inset 0 0 120px rgba(255,170,190,0.14)}
+
+/* yes burst/confetti */
+.yes-wrap{position:relative}
+.yes-burst{position:absolute;left:50%;top:0;width:12px;height:12px;border-radius:6px;background:radial-gradient(circle at 40% 35%,#fff,#ff7aa3);transform:translate(-50%,0) scale(0.6);opacity:0;animation:yesBurst 900ms ease-out forwards}
+@keyframes yesBurst{0%{opacity:1;transform:translate(-50%,0) scale(0.6)}40%{transform:translate(-120px,-80px) scale(1)}55%{transform:translate(-40px,-120px) scale(1)}70%{opacity:0.9}100%{opacity:0;transform:translate(-40px,-180px) scale(1.1)}}
+
+.yes-result{margin-top:14px;color:#6b2538;font-weight:800;filter:drop-shadow(0 8px 18px rgba(255,120,160,0.08));animation:yesTextPop 900ms ease}
+@keyframes yesTextPop{0%{opacity:0;transform:translateY(8px) scale(.98)}40%{opacity:1;transform:translateY(0) scale(1.02)}100%{opacity:1;transform:translateY(0) scale(1)}}
+
+/* subtle haptic-like bounce when clicked */
+.yes:active{animation:none;transform:translateY(-2px) scale(1.02)}
+.no{background:rgba(255,255,255,0.86);border:none;padding:8px 14px;border-radius:12px;transition:transform 220ms ease, opacity 220ms ease}
+.no.hidden{opacity:0;transform:scale(0.8);pointer-events:none;transition:opacity 420ms ease, transform 420ms ease}
+
+/* per-tap shrink/opacity stages */
+.no.tap-0{transform:none;opacity:1}
+.no.tap-1{transform:translateY(-3px) scale(0.96);opacity:0.88}
+.no.tap-2{transform:translateY(-6px) scale(0.94);opacity:0.76}
+.no.tap-3{transform:translateY(-10px) scale(0.92);opacity:0.6}
+.no{box-shadow:0 6px 14px rgba(0,0,0,0.04)}
+
+/* YES highlight after NO disappears */
+.yes.hilight{transform:scale(1.09);box-shadow:0 22px 48px rgba(255,100,160,0.34);animation:yesBounce 900ms ease}
+@keyframes yesBounce{0%{transform:scale(1.02)}40%{transform:scale(1.1)}100%{transform:scale(1.06)}}
+
+/* playful prompt under YES */
+.yes-prompt{margin-top:12px;color:#6b2538;font-weight:800;animation:promptBounce 900ms ease both}
+@keyframes promptBounce{0%{opacity:0;transform:translateY(6px)}40%{opacity:1;transform:translateY(-6px)}100%{opacity:1;transform:translateY(0)}}
+
+/* heart explosion pieces */
+.heart-explode{position:absolute;left:50%;top:-8px;transform:translate(-50%,-50%);width:1px;height:1px;pointer-events:none}
+.heart-piece{position:absolute;left:50%;top:50%;width:14px;height:14px;border-radius:7px;background:radial-gradient(circle at 40% 35%,#fff,#ff6b9a);transform:translate(-50%,-50%) scale(0.85);opacity:1;animation:explodePiece 1400ms cubic-bezier(.16,.8,.2,1) forwards}
+@keyframes explodePiece{
+  0%{opacity:1;transform:translate(-50%,-50%) scale(0.85) rotate(0deg)}
+  60%{opacity:0.95;transform:translate(calc(-50% + calc(var(--tx) / 1.05)), calc(-50% + calc(var(--ty) / 1.05))) scale(1.02) rotate(18deg)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.05) rotate(45deg)}
+}
+
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+
+/* floating hearts */
+.floating-hearts{position:absolute;inset:0;pointer-events:none}
+.fheart{position:absolute;width:18px;height:18px;background:radial-gradient(circle at 40% 35%,#fff,#ff8aa6);border-radius:50%;opacity:0.9}
+.fheart::after{content:'';position:absolute;left:50%;top:50%;width:18px;height:18px;background:inherit;border-radius:50%;transform:translate(-50%,-50%) rotate(45deg)}
+.fh-0{left:8%;top:20%;animation:floaty 6s linear infinite}
+.fh-1{left:28%;top:45%;animation:floaty 7s linear infinite}
+.fh-2{left:72%;top:30%;animation:floaty 5s linear infinite}
+.fh-3{left:54%;top:60%;animation:floaty 8s linear infinite}
+.fh-4{left:12%;top:78%;animation:floaty 9s linear infinite}
+.fh-5{left:86%;top:12%;animation:floaty 6.5s linear infinite}
+.fh-6{left:40%;top:12%;animation:floaty 7.5s linear infinite}
+.fh-7{left:66%;top:84%;animation:floaty 10s linear infinite}
+@keyframes floaty{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(8deg)}100%{transform:translateY(0) rotate(0)}}
+
+/* Responsive tweaks */
+@media(min-width:640px){
+  .final-line.big{font-size:1.6rem}
+}
