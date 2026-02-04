@@ -8,6 +8,7 @@ const lines = [
 
 export default function FinalReveal() {
   const [visible, setVisible] = useState([false, false, false])
+  const [linesDone, setLinesDone] = useState(false)
   const [yesClicked, setYesClicked] = useState(false)
   const [showYesText, setShowYesText] = useState(false)
   const [confettiKeys, setConfettiKeys] = useState([])
@@ -18,8 +19,10 @@ export default function FinalReveal() {
   const [yesExploding, setYesExploding] = useState(false)
 
   useEffect(() => {
-    // reveal lines one by one
+    // reveal lines one by one (faster)
     const timers = []
+    const base = 200
+    const gap = 400
     lines.forEach((_, i) => {
       timers.push(
         setTimeout(() => {
@@ -28,9 +31,11 @@ export default function FinalReveal() {
             next[i] = true
             return next
           })
-        }, 600 + i * 900)
+        }, base + i * gap)
       )
     })
+    // mark done shortly after last line
+    timers.push(setTimeout(() => setLinesDone(true), base + (lines.length - 1) * gap + 220))
     return () => timers.forEach(clearTimeout)
   }, [])
 
@@ -93,7 +98,8 @@ export default function FinalReveal() {
           ))}
         </div>
 
-        <div className="final-buttons">
+        {!showYesText && (
+          <div className="final-buttons">
           <div className="yes-wrap">
             <button
               className={`yes ${yesClicked ? 'clicked' : ''} ${yesHighlight ? 'hilight' : ''}`}
@@ -140,9 +146,10 @@ export default function FinalReveal() {
               {noMessages[Math.min(noTapCount, noMessages.length - 1)]}
             </button>
           )}
-        </div>
+          </div>
+        )}
 
-        {showYesText && <div className="yes-result">You just made my day 🙈💕</div>}
+        {showYesText && <div className="yes-result final-result">You just made my day 🙈💕</div>}
         {showNoPrompt && (
           <div className="yes-prompt">Looks like you don't have any other choice 😜👆</div>
         )}

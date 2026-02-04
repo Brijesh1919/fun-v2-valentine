@@ -122,6 +122,7 @@ body{
 @keyframes yesBurst{0%{opacity:1;transform:translate(-50%,0) scale(0.6)}40%{transform:translate(-120px,-80px) scale(1)}55%{transform:translate(-40px,-120px) scale(1)}70%{opacity:0.9}100%{opacity:0;transform:translate(-40px,-180px) scale(1.1)}}
 
 .yes-result{margin-top:14px;color:#6b2538;font-weight:800;filter:drop-shadow(0 8px 18px rgba(255,120,160,0.08));animation:yesTextPop 900ms ease}
+.final-result{font-size:1.15rem;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg, rgba(255,245,250,0.6), rgba(255,250,240,0.4));box-shadow:0 10px 30px rgba(255,120,150,0.06)}
 @keyframes yesTextPop{0%{opacity:0;transform:translateY(8px) scale(.98)}40%{opacity:1;transform:translateY(0) scale(1.02)}100%{opacity:1;transform:translateY(0) scale(1)}}
 
 /* subtle haptic-like bounce when clicked */
@@ -172,4 +173,5 @@ body{
 /* Responsive tweaks */
 @media(min-width:640px){
   .final-line.big{font-size:1.6rem}
+  .final-result{font-size:1.5rem}
 }
