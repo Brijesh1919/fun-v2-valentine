@@ -93,7 +93,7 @@ export default function FinalReveal() {
                 i === lines.length - 1 ? 'big' : ''
               }`}
             >
-              {line}
+              {i === lines.length - 1 && yesClicked ? 'Thank you for being my Valentine 💞' : line}
             </div>
           ))}
         </div>
